@@ -13,7 +13,7 @@
 </head>
 <body>
 
-  <a class="skip" href="#services">Aller au contenu</a>
+  <a class="skip" href="#activites">Aller au contenu</a>
 
   <!-- ====== NAVIGATION ====== -->
   <nav class="navbar" id="navbar" aria-label="Navigation principale">
@@ -23,7 +23,7 @@
         <span>Nexomedis</span>
       </a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#services" class="nav-link">Solutions</a></li>
+        <li><a href="#activites" class="nav-link">Activités</a></li>
         <li class="nav-dropdown">
           <a href="#equipe" class="nav-link nav-link--parent" aria-haspopup="true">Équipe</a>
           <ul class="nav-submenu">
@@ -41,69 +41,86 @@
     </div>
   </nav>
 
-  <!-- ====== HERO ====== -->
-  <header class="hero" id="hero">
+  <!-- ====== ACTIVITÉS ====== -->
+  <header class="hero" id="activites">
     <div class="wrap hero-grid">
-      <div class="hero-text">
-        <h1>Des logiciels d'IA conçus avec les soignants, pour les établissements de santé.</h1>
-        <p class="hero-lead">Nexomedis structure les données médicales pour optimiser l'organisation, les opérations et la logistique des hôpitaux et cliniques, et améliorer les parcours de soins.</p>
-        <div class="hero-actions">
-          <a href="#services" class="btn btn--ink">Voir nos solutions</a>
-          <a href="#contact" class="btn btn--line">Nous écrire</a>
-        </div>
+      <div class="hero-intro">
+        <h1>Nos activités</h1>
       </div>
 
-      <figure class="field" aria-labelledby="field-caption">
-        <div class="field-scope">
-          <svg id="fieldSvg" viewBox="0 0 440 440" role="img" aria-label="Champ de microscope simulé : des érythroblastes sont examinés un à un, les sidéroblastes en couronne sont entourés en vert."></svg>
-        </div>
-        <div class="field-readout" aria-live="off">
-          <p class="field-count"><span class="num" id="countRing">0</span> sidéroblastes en couronne sur <span class="num" id="countEb">0</span> érythroblastes</p>
-          <button type="button" class="field-again" id="fieldAgain">Nouvelle lame</button>
-        </div>
-        <figcaption id="field-caption">Illustration animée de la quantification automatisée des sidéroblastes en couronne sur frottis médullaire, d'après <a href="#actualites">nos travaux publiés dans le <em>British Journal of Haematology</em></a>.</figcaption>
-      </figure>
+      <div class="galaxy" id="galaxy" data-active="">
+        <svg class="galaxy-svg" viewBox="0 0 600 560" role="img" aria-label="Les trois activités de Nexomedis reliées entre elles : Prestation (conseil en IA, data, cybersécurité), Édition logicielle et R&amp;D.">
+          <defs>
+            <clipPath id="clipEdition"><circle cx="450" cy="175" r="95" /></clipPath>
+            <clipPath id="clipRd"><circle cx="305" cy="410" r="108" /></clipPath>
+          </defs>
+
+          <!-- liens -->
+          <g class="links" aria-hidden="true">
+            <line class="link" data-act="prestation" x1="165" y1="185" x2="450" y2="175" />
+            <line class="link" data-act="edition" x1="450" y1="175" x2="305" y2="410" />
+            <line class="link" data-act="rd" x1="165" y1="185" x2="305" y2="410" />
+          </g>
+
+          <!-- Prestation : l'anneau du logo -->
+          <g class="planet" data-act="prestation">
+            <circle class="hole" cx="165" cy="185" r="92" />
+            <circle cx="165" cy="185" r="104" fill="none" stroke="#2E31A0" stroke-width="26" />
+            <path id="arcConseil" d="M 61 185 A 104 104 0 0 1 269 185" fill="none" />
+            <text class="ring-label"><textPath href="#arcConseil" startOffset="50%">Conseil</textPath></text>
+            <text class="inner" x="165" y="155">IA</text>
+            <text class="inner" x="165" y="185">Data</text>
+            <text class="inner" x="165" y="215">Cybersécurité</text>
+            <text class="label" x="165" y="46">Prestation</text>
+          </g>
+
+          <!-- Édition logicielle : la pastille verte du logo -->
+          <g class="planet" data-act="edition">
+            <circle cx="450" cy="175" r="95" fill="#0E8F68" />
+            <g clip-path="url(#clipEdition)" fill="#FFFFFF">
+              <rect x="368" y="117" width="72" height="12" rx="6" />
+              <rect x="408" y="139" width="100" height="12" rx="6" opacity=".75" />
+              <rect x="384" y="161" width="54" height="12" rx="6" opacity=".9" />
+              <rect x="446" y="161" width="66" height="12" rx="6" opacity=".55" />
+              <rect x="372" y="183" width="94" height="12" rx="6" opacity=".65" />
+              <rect x="428" y="205" width="90" height="12" rx="6" />
+              <rect x="392" y="227" width="46" height="12" rx="6" opacity=".55" />
+            </g>
+            <text class="label" x="450" y="46">Édition logicielle</text>
+          </g>
+
+          <!-- R&D : la lame de microscope -->
+          <g class="planet" data-act="rd">
+            <circle cx="305" cy="410" r="112" fill="#13213E" />
+            <g clip-path="url(#clipRd)">
+              <svg id="fieldSvg" x="197" y="302" width="216" height="216" viewBox="0 0 440 440"></svg>
+            </g>
+            <text class="label label--side" x="432" y="418">R&amp;D</text>
+          </g>
+        </svg>
+      </div>
+
+      <ul class="acts" id="acts">
+        <li class="act" data-act="prestation">
+          <h2><span class="act-dot" aria-hidden="true"></span>Prestation</h2>
+          <p>Activité de conseil en IA, data et cybersécurité.</p>
+        </li>
+        <li class="act" data-act="edition">
+          <h2><span class="act-dot" aria-hidden="true"></span>Édition logicielle</h2>
+          <p>Logiciels augmentés par IA pour optimiser les processus organisationnels et logistiques des établissements de santé publics et privés, conçus au plus près des réalités du terrain et des besoins des praticiens.</p>
+        </li>
+        <li class="act" data-act="rd">
+          <h2><span class="act-dot" aria-hidden="true"></span>R&amp;D</h2>
+          <p>Logiciels de diagnostic assisté par IA en deep learning, développés en partenariat avec des institutions médicales de référence.</p>
+          <p class="act-cite"><a href="https://doi.org/10.1111/bjh.70927" target="_blank" rel="noopener"><cite>Automated ring sideroblast quantification in bone marrow film using deep learning</cite></a>, <em>British Journal of Haematology</em>, 2026.</p>
+        </li>
+      </ul>
+
+      <p class="hero-actions"><a href="#contact" class="btn btn--ink">Nous écrire</a></p>
     </div>
   </header>
 
   <main>
-    <!-- ====== SOLUTIONS ====== -->
-    <section class="band" id="services">
-      <div class="wrap">
-        <h2 class="band-title">Nos activités</h2>
-
-        <div class="axis">
-          <h3 class="axis-name">Prestation</h3>
-          <div class="axis-items">
-            <article class="item">
-              <h4>Activité de conseil en IA et cybersécurité</h4>
-            </article>
-          </div>
-        </div>
-
-        <div class="axis">
-          <h3 class="axis-name">Édition logicielle</h3>
-          <div class="axis-items">
-            <article class="item">
-              <h4>Optimisation des processus organisationnels et logistiques</h4>
-              <p>Logiciels augmentés par IA pour optimiser les processus organisationnels et logistiques des établissements de santé publics et privés, conçus au plus près des réalités du terrain et des besoins des praticiens.</p>
-            </article>
-          </div>
-        </div>
-
-        <div class="axis">
-          <h3 class="axis-name">Recherche et deeptech</h3>
-          <div class="axis-items">
-            <article class="item">
-              <h4>Diagnostic assisté par IA en deep learning</h4>
-              <p>Développement de logiciels exploitant le deep learning pour des tâches de diagnostic assisté par IA, en partenariat avec des institutions médicales de référence.</p>
-              <p class="item-link"><a href="https://doi.org/10.1111/bjh.70927" target="_blank" rel="noopener">Lire notre publication sur les sidéroblastes en couronne</a></p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ====== ÉQUIPE ====== -->
     <section class="band" id="equipe">
       <div class="wrap split">
@@ -213,7 +230,7 @@
     <div class="wrap footer-row">
       <p class="footer-brand">Nexomedis</p>
       <ul class="footer-nav">
-        <li><a href="#services">Solutions</a></li>
+        <li><a href="#activites">Activités</a></li>
         <li><a href="#equipe">Équipe</a></li>
         <li><a href="#actualites">Actualités</a></li>
         <li><a href="#contact">Contact</a></li>

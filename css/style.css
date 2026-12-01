@@ -242,65 +242,55 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; 
 .burger.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
 /* ==========================================================
-   HERO
+   ACTIVITÉS (premier bandeau)
    ========================================================== */
-.hero { padding-block: clamp(2.5rem, 7vw, 6rem) clamp(4rem, 8vw, 7rem); }
+.hero { padding-block: clamp(2rem, 5vw, 4.5rem) clamp(4rem, 8vw, 6.5rem); }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(2.5rem, 6vw, 6rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas:
+    "galaxy intro"
+    "galaxy acts"
+    "galaxy cta";
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(2.5rem, 5vw, 5rem);
 }
+.hero-intro { grid-area: intro; }
+.galaxy { grid-area: galaxy; align-self: start; position: sticky; top: calc(var(--nav-h) + 1.5rem); }
+.acts { grid-area: acts; }
+.hero-actions { grid-area: cta; margin-top: 2rem; }
 
 .hero h1 {
-  font-size: clamp(2.25rem, 1.1rem + 3vw, 3.875rem);
+  font-size: clamp(2.75rem, 1.4rem + 4vw, var(--t-72));
   font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
-  max-width: 15em;
-  text-wrap: balance;
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
-
 .hero-lead {
-  margin-top: 1.75rem;
+  margin-top: 1.25rem;
   font-size: var(--t-21);
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--encre-2);
-  max-width: 34em;
+  max-width: 26em;
 }
 
-.hero-actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+/* ---------- Schéma des trois activités ---------- */
+.galaxy-svg { display: block; width: 100%; height: auto; overflow: visible; }
 
-/* ---------- Champ de microscope ---------- */
-.field { width: 100%; max-width: 30rem; justify-self: end; }
+.link { stroke: var(--encre); stroke-width: 3; stroke-linecap: round; transition: stroke .2s, stroke-width .2s; }
+.hole { fill: var(--lame); }
+.inner { fill: #2E31A0; font: 700 19px var(--font); text-anchor: middle; dominant-baseline: central; letter-spacing: -0.01em; }
+.ring-label { fill: #FFFFFF; font: 700 17px var(--font); text-anchor: middle; dominant-baseline: central; letter-spacing: 0.08em; }
+.label { fill: var(--encre); font: 800 24px var(--font); text-anchor: middle; letter-spacing: -0.02em; }
+.label--side { text-anchor: start; }
 
-.field-scope {
-  position: relative;
-  aspect-ratio: 1;
-  max-width: 100%;
-  border-radius: 50%;
-  background: var(--encre);
-  padding: 2.2%;
-  box-shadow: 0 30px 60px -30px rgb(19 33 62 / 0.55);
-}
-.field-scope svg { display: block; width: 100%; height: 100%; border-radius: 50%; }
-
-.field-readout {
-  margin-top: 1.5rem;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-.field-count { font-size: var(--t-18); line-height: 1.35; }
-.field-count .num {
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  font-size: var(--t-24);
-}
-.field-count .num:first-child { color: var(--detect); }
+.planet { transition: opacity .2s; }
+.galaxy[data-active]:not([data-active=""]) .planet { opacity: .3; }
+.galaxy[data-active="prestation"] .planet[data-act="prestation"],
+.galaxy[data-active="edition"] .planet[data-act="edition"],
+.galaxy[data-active="rd"] .planet[data-act="rd"] { opacity: 1; }
+.galaxy[data-active]:not([data-active=""]) .link { stroke: var(--trait-fort); }
 
 .mark-ring {
   stroke-dasharray: 100;
@@ -309,26 +299,36 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; 
 }
 @keyframes trace { to { stroke-dashoffset: 0; } }
 
-.field-again {
-  font: inherit;
-  font-size: var(--t-14);
-  font-weight: 600;
-  color: var(--encre);
-  background: transparent;
-  border: 1px solid var(--trait-fort);
-  border-radius: 999px;
-  padding: 0.4rem 0.9rem;
-  cursor: pointer;
+/* ---------- Liste des activités ---------- */
+.acts { margin-top: clamp(2rem, 4vw, 3rem); border-top: 1.5px solid var(--encre); }
+.act {
+  padding-block: 1.25rem 1.4rem;
+  border-bottom: 1px solid var(--trait);
+  transition: background-color .2s;
 }
-.field-again:hover { border-color: var(--encre); }
-
-.field figcaption {
-  margin-top: 0.75rem;
-  font-size: var(--t-14);
-  line-height: 1.5;
-  color: var(--encre-2);
-  max-width: 34em;
+.act h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: var(--t-24);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
 }
+.act-dot {
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  transition: transform .2s;
+}
+.act[data-act="prestation"] .act-dot { background: #2E31A0; }
+.act[data-act="edition"] .act-dot { background: #0E8F68; }
+.act[data-act="rd"] .act-dot { background: var(--noyau); }
+.act.is-active .act-dot { transform: scale(1.35); }
+.act p { font-size: var(--t-16); color: var(--encre-2); max-width: 36em; }
+.act p + p { margin-top: 0.6rem; }
+.act .act-cite { font-size: var(--t-14); }
+.act-cite cite { font-style: normal; }
 
 /* ==========================================================
    SECTIONS
@@ -357,22 +357,6 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; 
 .lead { font-size: var(--t-24); line-height: 1.45; letter-spacing: -0.01em; }
 .split-body > .lead + p { margin-top: 1.5rem; color: var(--encre-2); }
 
-/* Solutions : axes */
-.axis {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: clamp(1rem, 5vw, 5rem);
-  padding-block: 2rem;
-  border-top: 1.5px solid var(--encre);
-}
-.axis + .axis { margin-top: 1.5rem; }
-.axis-name { font-size: var(--t-21); font-weight: 700; }
-
-.axis-items { display: grid; gap: 0; }
-.item { max-width: 40rem; padding-bottom: 1.75rem; }
-.item + .item { padding-top: 1.75rem; border-top: 1px solid var(--trait); }
-.item h4 { font-size: var(--t-24); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
-.item p { color: var(--encre-2); }
 .item-link { margin-top: 1rem; font-weight: 600; }
 
 /* Équipe */
@@ -524,18 +508,24 @@ h1, h2, h3, h4 { font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; 
   .nav-sublink { padding: 0.5rem 0; color: var(--encre-2); }
   .nav-sublink:hover { background: none; color: var(--encre); }
 
-  .hero-grid { grid-template-columns: 1fr; }
-  .field { justify-self: start; max-width: 26rem; }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "intro" "galaxy" "acts" "cta";
+    grid-template-rows: auto;
+  }
+  .galaxy { position: relative; top: auto; margin-top: 2.5rem; max-width: 34rem; }
 
-  .split, .axis { grid-template-columns: 1fr; }
-  .axis-name { font-size: var(--t-18); color: var(--encre-2); }
+  .split { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
   body { font-size: var(--t-16); }
   .hero-lead { font-size: var(--t-18); }
   .lead { font-size: var(--t-21); }
-  .item h4, .news-body h3, .person h3 { font-size: var(--t-21); }
+  .act h2, .news-body h3, .person h3 { font-size: var(--t-21); }
+  .label { font-size: 30px; }
+  .inner { font-size: 21px; }
+  .ring-label { font-size: 19px; }
 
 
   .people { grid-template-columns: 1fr; }

@@ -64,7 +64,11 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // ---------- Champ de microscope ----------
+  // ---------- Galaxie des activités ----------
+  const galaxy = document.getElementById('galaxy');
+  if (galaxy) initGalaxy(galaxy);
+
+  // ---------- Champ de microscope (planète R&D) ----------
   const svg = document.getElementById('fieldSvg');
   if (svg) initField(svg, reduceMotion);
 });
@@ -79,8 +83,6 @@ function initField(svg, reduceMotion) {
   const NS = 'http://www.w3.org/2000/svg';
   const C = 220;           // centre
   const R = 220;           // rayon du champ
-  const countEl = document.querySelector('.field-count');
-  const againBtn = document.getElementById('fieldAgain');
   let timers = [];
   let seed = 20261101;
 
@@ -98,14 +100,6 @@ function initField(svg, reduceMotion) {
     for (const k in attrs) node.setAttribute(k, attrs[k]);
     if (parent) parent.appendChild(node);
     return node;
-  }
-
-  function setCount(ring, total) {
-    const s1 = ring > 1 ? 's' : '';
-    const s2 = total > 1 ? 's' : '';
-    countEl.innerHTML =
-      `<span class="num">${ring}</span> sidéroblaste${s1} en couronne sur ` +
-      `<span class="num">${total}</span> érythroblaste${s2}`;
   }
 
   function build() {
@@ -131,10 +125,8 @@ function initField(svg, reduceMotion) {
 
     // Placement des cellules
     const cells = [];
-    const scale = { x1: 248, x2: 330, y1: 360, y2: 410 }; // zone réservée à l'échelle
     function fits(x, y, r, pad) {
       if (Math.hypot(x - C, y - C) > R - r - 4) return false;
-      if (x + r > scale.x1 && x - r < scale.x2 && y + r > scale.y1 && y - r < scale.y2) return false;
       return cells.every(c => Math.hypot(x - c.x, y - c.y) >= (c.r + r) * pad);
     }
 
@@ -202,11 +194,6 @@ function initField(svg, reduceMotion) {
       }
     });
 
-    // Échelle
-    el('line', { x1: 262, y1: 396, x2: 318, y2: 396, stroke: '#13213E', 'stroke-width': 3 }, svg);
-    const label = el('text', { x: 290, y: 386, 'text-anchor': 'middle', fill: '#13213E', 'font-size': 12, 'font-weight': 600, 'font-family': 'Schibsted Grotesk, Arial, sans-serif' }, svg);
-    label.textContent = '10 µm';
-
     // Vignettage de l'oculaire
     el('circle', { cx: C, cy: C, r: R, fill: 'url(#fVig)' }, svg);
 
@@ -220,7 +207,6 @@ function initField(svg, reduceMotion) {
     });
 
     let ring = 0, total = 0;
-    setCount(0, 0);
     const instant = reduceMotion.matches;
 
     order.forEach((c, i) => {
@@ -241,17 +227,35 @@ function initField(svg, reduceMotion) {
           m.setAttribute('opacity', '0.45');
         }
         total++;
-        setCount(ring, total);
       };
       if (instant) run();
-      else timers.push(setTimeout(run, 700 + i * 380));
+      else timers.push(setTimeout(run, 900 + i * 320));
     });
   }
 
   build();
 
-  againBtn.addEventListener('click', () => {
-    seed = (seed * 9301 + 49297) % 233280 + Date.now() % 1000;
-    build();
+}
+
+/* ==========================================================
+   Schéma des activités : survol lié entre la liste et le schéma
+   ========================================================== */
+function initGalaxy(galaxy) {
+
+  // Survol : liste <-> planètes
+  const items = document.querySelectorAll('.act');
+  function activate(key) {
+    galaxy.dataset.active = key || '';
+    items.forEach(it => it.classList.toggle('is-active', it.dataset.act === key));
+  }
+  items.forEach(it => {
+    it.addEventListener('mouseenter', () => activate(it.dataset.act));
+    it.addEventListener('mouseleave', () => activate(''));
+    it.addEventListener('focusin', () => activate(it.dataset.act));
+    it.addEventListener('focusout', () => activate(''));
+  });
+  galaxy.querySelectorAll('.planet').forEach(p => {
+    p.addEventListener('mouseenter', () => activate(p.dataset.act));
+    p.addEventListener('mouseleave', () => activate(''));
   });
 }
