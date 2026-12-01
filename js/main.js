@@ -8,9 +8,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.getElementById('navbar');
   const burger = document.getElementById('burger');
   const navLinks = document.getElementById('navLinks');
-  const allNavLinks = document.querySelectorAll('.nav-link');
+  const allNavLinks = document.querySelectorAll('.nav-link, .nav-sublink');
   const reveals = document.querySelectorAll('.reveal');
-  const contactForm = document.getElementById('contactForm');
 
   // ============================
   // BURGER MENU
@@ -48,6 +47,25 @@ document.addEventListener('DOMContentLoaded', () => {
   // Close on Escape
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeMenu();
+  });
+
+  // ============================
+  // SOUS-MENU (écrans tactiles sans survol, hors menu mobile)
+  // 1er appui sur « Équipe » : ouvre le sous-menu ; 2e appui : suit le lien
+  // ============================
+  const touchDropdown = window.matchMedia('(hover: none) and (min-width: 769px)');
+  document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+    const parent = dropdown.querySelector('.nav-link--parent');
+    parent.addEventListener('click', (e) => {
+      if (touchDropdown.matches && !dropdown.classList.contains('open')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        dropdown.classList.add('open');
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) dropdown.classList.remove('open');
+    });
   });
 
   // ============================
@@ -136,30 +154,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
-
-  // ============================
-  // CONTACT FORM (basic validation + feedback)
-  // ============================
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const btn = contactForm.querySelector('button[type="submit"]');
-      const originalText = btn.textContent;
-
-      // Simple visual feedback
-      btn.textContent = 'Message envoyé ✓';
-      btn.style.background = 'linear-gradient(135deg, #00D4AA, #00B894)';
-      btn.disabled = true;
-
-      setTimeout(() => {
-        btn.textContent = originalText;
-        btn.style.background = '';
-        btn.disabled = false;
-        contactForm.reset();
-      }, 3000);
-    });
-  }
 
   // ============================
   // PARALLAX on hero shapes

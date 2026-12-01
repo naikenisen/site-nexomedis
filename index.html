@@ -24,7 +24,13 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#mission" class="nav-link">Notre mission</a></li>
         <li><a href="#services" class="nav-link">Services</a></li>
-        <li><a href="#equipe" class="nav-link">Équipe</a></li>
+        <li class="nav-dropdown">
+          <a href="#equipe" class="nav-link nav-link--parent" aria-haspopup="true">Équipe</a>
+          <ul class="nav-submenu">
+            <li><a href="#equipe" class="nav-sublink">Équipe actuelle</a></li>
+            <li><a href="equipe-fondatrice.html" class="nav-sublink">Équipe fondatrice</a></li>
+          </ul>
+        </li>
         <li><a href="#actualites" class="nav-link">Actualités</a></li>
         <li><a href="#partenaires" class="nav-link">Partenaires</a></li>
         <li><a href="#contact" class="nav-link nav-link--cta">Contact</a></li>
@@ -153,55 +159,27 @@
   <section class="equipe" id="equipe">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-tag">Les co-fondateurs</span>
+        <span class="section-tag">Qui sommes-nous</span>
         <h2>Notre équipe</h2>
       </div>
-      <div class="team-grid">
+      <div class="team-grid team-grid--duo">
         <div class="team-card reveal">
-          <div class="team-photo">
-            <img src="images/portrait_antoine.jpeg" alt="Portrait Antoine Coussement" />
-          </div>
-          <div class="team-info">
-            <h3>Antoine Coussement</h3>
-            <span class="team-role">Président Directeur Général (CEO)</span>
-            <p>Docteur en Médecine Interne et Immunologie Clinique</p>
-            <p>Master en Santé et Intelligence Artificielle</p>
-            <a href="mailto:antoine.coussement@nexomedis.com" class="team-email">antoine.coussement@nexomedis.com</a>
-          </div>
-        </div>
-        <div class="team-card reveal reveal--delay-1">
-          <div class="team-photo">
-            <img src="images/portrait_julien.jpeg" alt="Portrait Julien Baumeyer" />
-          </div>
-          <div class="team-info">
-            <h3>Julien Baumeyer</h3>
-            <span class="team-role">Directeur Technique (CTO)</span>
-            <p>Ingénieur de recherche en Intelligence Artificielle</p>
-            <p>Docteur en Traitement d'Images</p>
-            <a href="mailto:julien.baumeyer@nexomedis.com" class="team-email">julien.baumeyer@nexomedis.com</a>
-          </div>
-        </div>
-        <div class="team-card reveal reveal--delay-2">
           <div class="team-photo">
             <img src="images/portrait_isen.jpg" alt="Portrait Isen Naiken" />
           </div>
           <div class="team-info">
             <h3>Isen Naiken</h3>
-            <span class="team-role">Directeur Scientifique (CSO)</span>
             <p>Docteur en pharmacie hospitalière</p>
-            <p>Master en Santé Intelligence Artificielle</p>
-            <a href="mailto:isen.naiken@nexomedis.com" class="team-email">isen.naiken@nexomedis.com</a>
+            <p>Master Informatique et intelligence artificielle</p>
           </div>
         </div>
-        <div class="team-card reveal reveal--delay-3">
+        <div class="team-card reveal reveal--delay-1">
           <div class="team-photo">
             <img src="images/romain.png" alt="Portrait Romain Coussement" />
           </div>
           <div class="team-info">
             <h3>Romain Coussement</h3>
-            <span class="team-role">Responsable des Ventes</span>
             <p>Master en cybersécurité</p>
-            <a href="mailto:romain.coussement@nexomedis.com" class="team-email">romain.coussement@nexomedis.com</a>
           </div>
         </div>
       </div>
@@ -220,6 +198,25 @@
         <div class="timeline-item reveal">
           <div class="timeline-date">
             <span class="date-month">Nov</span>
+            <span class="date-year">2026</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-card">
+              <h3>Publication dans le British Journal of Haematology</h3>
+              <p>Nos travaux sur la quantification automatisée des sidéroblastes en couronne sur frottis médullaire par deep learning sont publiés dans le <em>British Journal of Haematology</em>.</p>
+              <p>Cette étude a été menée en collaboration avec le Service d'Hématologie Biologique du CHU Dijon Bourgogne.</p>
+              <a href="https://doi.org/10.1111/bjh.70927" class="timeline-link" target="_blank" rel="noopener">Lire l'article — <em>Automated ring sideroblast quantification in bone marrow film using deep learning</em> →</a>
+              <div class="timeline-badge">
+                <span>Publication scientifique</span>
+                <span>CHU Dijon Bourgogne</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal reveal--delay-1">
+          <div class="timeline-date">
+            <span class="date-month">Nov</span>
             <span class="date-year">2025</span>
           </div>
           <div class="timeline-content">
@@ -228,14 +225,14 @@
               <p>Nexomedis débute son incubation au sein de DECA-BFC, l'incubateur régional des startups, à la suite du comité de sélection qui s'est tenu le 6 novembre 2025.</p>
               <p>Cette étape marque une avancée structurante pour notre développement : affiner nos objectifs commerciaux, bénéficier d'un accompagnement financier, disposer de locaux dédiés et suivre une formation en entrepreneuriat.</p>
               <div class="timeline-badge">
-                <span>🚀 DeepTech</span>
-                <span>🏢 DECA-BFC</span>
+                <span>DeepTech</span>
+                <span>DECA-BFC</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="timeline-item reveal reveal--delay-1">
+        <div class="timeline-item reveal reveal--delay-2">
           <div class="timeline-date">
             <span class="date-month">Avr</span>
             <span class="date-year">2025</span>
@@ -248,14 +245,14 @@
               <h3>Prix de l'ESEO au Datathon 2025</h3>
               <p>Nexomedis a remporté le prix de l'ESEO lors du Datathon 2025 grâce à notre projet ADLIS, une solution innovante pour améliorer le suivi et la prise en charge des patients atteints de certains types de cancers du sang.</p>
               <div class="timeline-badge">
-                <span>🏆 Prix ESEO</span>
-                <span>🧬 Projet ADLIS</span>
+                <span>Prix ESEO</span>
+                <span>Projet ADLIS</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="timeline-item reveal reveal--delay-2">
+        <div class="timeline-item reveal reveal--delay-3">
           <div class="timeline-date">
             <span class="date-month">Fév</span>
             <span class="date-year">2025</span>
@@ -269,8 +266,8 @@
               <p>Nexomedis a remporté le prix innovation aux Entrep' 2025, grâce au projet Cytoclassify porté par des étudiants de l'ESEO, Polytech Dijon et l'ESTP.</p>
               <p>Le jury a salué leur capacité à combiner des compétences techniques pointues avec une vision entrepreneuriale.</p>
               <div class="timeline-badge">
-                <span>🏆 Prix Innovation</span>
-                <span>🎓 Cytoclassify</span>
+                <span>Prix Innovation</span>
+                <span>Cytoclassify</span>
               </div>
             </div>
           </div>
@@ -314,14 +311,14 @@
         <span class="section-tag">Échangeons</span>
         <h2>Nous contacter</h2>
       </div>
-      <div class="contact-grid reveal">
+      <div class="contact-card reveal">
         <div class="contact-info">
           <h3>Discutons de votre projet</h3>
           <p>Vous représentez un établissement de santé, un partenaire institutionnel ou êtes praticien de terrain ? Contactez-nous pour découvrir comment Nexomedis, à partir de vos besoins métiers, peut transformer les processus de votre structure grâce à l'intelligence artificielle.</p>
           <div class="contact-details">
             <div class="contact-item">
               <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/><path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <a href="mailto:antoine.coussement@nexomedis.com">antoine.coussement@nexomedis.com</a>
+              <a href="mailto:isennaiken3@gmail.com">isennaiken3@gmail.com</a>
             </div>
             <div class="contact-item">
               <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/></svg>
@@ -329,27 +326,6 @@
             </div>
           </div>
         </div>
-        <form class="contact-form" id="contactForm">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name">Nom</label>
-              <input type="text" id="name" name="name" placeholder="Votre nom" required />
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="votre@email.com" required />
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="subject">Sujet</label>
-            <input type="text" id="subject" name="subject" placeholder="Objet de votre message" />
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="Votre message..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn--primary btn--full">Envoyer le message</button>
-        </form>
       </div>
     </div>
   </section>
@@ -375,7 +351,7 @@
         <div class="footer-links">
           <h4>Contact</h4>
           <ul>
-            <li><a href="mailto:antoine.coussement@nexomedis.com">Email</a></li>
+            <li><a href="mailto:isennaiken3@gmail.com">Email</a></li>
             <li><span>Dijon, France</span></li>
           </ul>
         </div>

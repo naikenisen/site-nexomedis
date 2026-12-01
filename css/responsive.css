@@ -61,11 +61,6 @@
     gap: 24px;
   }
 
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
   .footer-content {
     grid-template-columns: 1fr 1fr;
     gap: 32px;
@@ -106,6 +101,57 @@
     padding: 12px 24px;
     width: 80%;
     text-align: center;
+  }
+
+  /* Sous-menu : affiché en liste dans le menu mobile */
+  .nav-dropdown {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-link--parent::after {
+    display: none;
+  }
+
+  .nav-submenu {
+    position: static;
+    min-width: 0;
+    width: 80%;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    text-align: center;
+  }
+
+  .nav-dropdown:hover .nav-submenu,
+  .nav-dropdown:focus-within .nav-submenu,
+  .nav-dropdown.open .nav-submenu {
+    transform: none;
+  }
+
+  .nav-submenu::before {
+    display: none;
+  }
+
+  .nav-sublink {
+    font-size: 0.95rem;
+    padding: 8px 16px;
+    color: var(--color-text-light);
+  }
+
+  .nav-sublink:hover,
+  .nav-sublink--current {
+    color: var(--color-primary);
+  }
+
+  .page-header {
+    padding-top: 120px;
   }
 
   /* Overlay */
@@ -248,15 +294,6 @@
 
   .timeline-card h3 {
     font-size: 1.05rem;
-  }
-
-  /* Contact */
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-form {
-    padding: 28px 24px;
   }
 
   /* Footer */
