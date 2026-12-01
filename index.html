@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nexomedis — Intelligence Artificielle appliquée à la Santé</title>
+  <title>Nexomedis — Intelligence artificielle appliquée à la santé</title>
   <meta name="description" content="Nexomedis développe des solutions logicielles d'intelligence artificielle pour les établissements de santé. Optimisez vos processus organisationnels, opérationnels et logistiques grâce à l'IA." />
   <link rel="icon" href="images/le_logo_nexomedis.jpeg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
 
-  <!-- ====== NAVBAR ====== -->
-  <nav class="navbar" id="navbar">
+  <a class="skip" href="#services">Aller au contenu</a>
+
+  <!-- ====== NAVIGATION ====== -->
+  <nav class="navbar" id="navbar" aria-label="Navigation principale">
     <div class="nav-container">
       <a href="#hero" class="nav-logo">
-        <img src="images/le_logo_nexomedis.jpeg" alt="Logo Nexomedis" />
+        <img src="images/le_logo_nexomedis.jpeg" alt="" width="36" height="34" />
         <span>Nexomedis</span>
       </a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#mission" class="nav-link">Notre mission</a></li>
-        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#services" class="nav-link">Solutions</a></li>
         <li class="nav-dropdown">
           <a href="#equipe" class="nav-link nav-link--parent" aria-haspopup="true">Équipe</a>
           <ul class="nav-submenu">
@@ -33,9 +33,9 @@
         </li>
         <li><a href="#actualites" class="nav-link">Actualités</a></li>
         <li><a href="#partenaires" class="nav-link">Partenaires</a></li>
-        <li><a href="#contact" class="nav-link nav-link--cta">Contact</a></li>
+        <li><a href="#contact" class="nav-link nav-link--cta">Nous écrire</a></li>
       </ul>
-      <button class="burger" id="burger" aria-label="Menu">
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -43,322 +43,182 @@
 
   <!-- ====== HERO ====== -->
   <header class="hero" id="hero">
-    <div class="hero-bg-shapes">
-      <div class="shape shape--1"></div>
-      <div class="shape shape--2"></div>
-      <div class="shape shape--3"></div>
-    </div>
-    <div class="hero-container">
-      <div class="hero-content reveal">
-        <span class="hero-tag">Intelligence Artificielle &amp; Santé</span>
-        <h1>Améliorons la<br /><span class="gradient-text">santé de demain</span></h1>
-        <p class="hero-subtitle">Nexomedis développe des logiciels pour optimiser les processus organisationnels, opérationnels et logistiques des établissements de santé.</p>
-        <div class="hero-cta">
-          <a href="#mission" class="btn btn--primary">Découvrir notre mission</a>
-          <a href="#contact" class="btn btn--outline">Nous contacter</a>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>Des logiciels d'IA conçus avec les soignants, pour les établissements de santé.</h1>
+        <p class="hero-lead">Nexomedis structure les données médicales pour optimiser l'organisation, les opérations et la logistique des hôpitaux et cliniques, et améliorer les parcours de soins.</p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn--ink">Voir nos solutions</a>
+          <a href="#contact" class="btn btn--line">Nous écrire</a>
         </div>
       </div>
-      <div class="hero-visual reveal reveal--delay-1">
-        <div class="hero-visual-glow" aria-hidden="true"></div>
-        <div class="hero-visual-frame">
-          <div class="hero-visual-grid" aria-hidden="true"></div>
-          <div class="hero-blueprint-overlay" aria-hidden="true">
-            <span class="blueprint-label">Architecture sur mesure</span>
-            <span class="blueprint-code">optimiser les processus organisationnels, opérationnels et logistiques</span>
-          </div>
-          <span class="hero-corner hero-corner--tl" aria-hidden="true"></span>
-          <span class="hero-corner hero-corner--tr" aria-hidden="true"></span>
-          <span class="hero-corner hero-corner--bl" aria-hidden="true"></span>
-          <span class="hero-corner hero-corner--br" aria-hidden="true"></span>
-          <img src="images/illustration_couverture.svg" alt="Illustration IA et Santé" class="hero-illustration" />
-          <div class="hero-measure" aria-hidden="true">
-            <span></span>
-            <p>Solutions logicielles</p>
-          </div>
+
+      <figure class="field" aria-labelledby="field-caption">
+        <div class="field-scope">
+          <svg id="fieldSvg" viewBox="0 0 440 440" role="img" aria-label="Champ de microscope simulé : des érythroblastes sont examinés un à un, les sidéroblastes en couronne sont entourés en vert."></svg>
         </div>
-        <div class="hero-visual-badge" aria-hidden="true">
-          <span class="badge-dot"></span>
-          <span>Solutions IA sur mesure</span>
+        <div class="field-readout" aria-live="off">
+          <p class="field-count"><span class="num" id="countRing">0</span> sidéroblastes en couronne sur <span class="num" id="countEb">0</span> érythroblastes</p>
+          <button type="button" class="field-again" id="fieldAgain">Nouvelle lame</button>
         </div>
-      </div>
-    </div>
-    <div class="hero-scroll-indicator">
-      <div class="scroll-line"></div>
+        <figcaption id="field-caption">Illustration animée de la quantification automatisée des sidéroblastes en couronne sur frottis médullaire, d'après <a href="#actualites">nos travaux publiés dans le <em>British Journal of Haematology</em></a>.</figcaption>
+      </figure>
     </div>
   </header>
 
-  <!-- ====== MISSION (CENTRAL SECTION) ====== -->
-  <section class="mission" id="mission">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Ce que nous faisons</span>
-        <h2>Notre mission</h2>
-      </div>
+  <main>
+    <!-- ====== SOLUTIONS ====== -->
+    <section class="band" id="services">
+      <div class="wrap">
+        <h2 class="band-title">Nos activités</h2>
 
-      <div class="mission-hero-block reveal">
-        <div class="mission-hero-text">
-          <div class="mission-badge">
-            <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Secteur d'activité</span>
-          </div>
-          <h3>Développement de solutions logicielles d'intelligence artificielle dans le domaine de la santé</h3>
-          <p class="mission-lead">
-            Nexomedis est une start-up développant des logiciels d’intelligence artificielle appliqués à la santé, capables d’exploiter et de structurer les données médicales afin d’optimiser les processus organisationnels, opérationnels et logistiques des établissements de santé. En s’appuyant sur les besoins du terrain, les processus métiers et des technologies avancées d’analyse de données, Nexomedis améliore les parcours de soins et la qualité des prises en charge, dans le respect des normes de qualité, tout en contribuant à réduire les coûts à grande échelle.
-          </p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ====== SERVICES ====== -->
-  <section class="services" id="services">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Nos expertises</span>
-        <h2>Une solution adaptée à vos besoins</h2>
-      </div>
-
-      <div class="services-axis reveal">
-        <span class="axis-tag">Édition logicielle</span>
-      </div>
-      <div class="services-grid">
-        <div class="service-card reveal">
-          <div class="service-icon">
-            <svg width="48" height="48" fill="none" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Optimisation des processus organisationnels &amp; logistiques</h3>
-          <p>Logiciels augmentés par IA pour optimiser les processus organisationnels et logistiques des établissements de santé publics et privés, conçus au plus près des réalités du terrain et des besoins des praticiens.</p>
-        </div>
-        <div class="service-card reveal reveal--delay-1">
-          <div class="service-icon">
-            <svg width="48" height="48" fill="none" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Amélioration des parcours de soins</h3>
-          <p>Logiciels augmentés par IA pour améliorer les parcours de soins et la qualité des prises en charge au sein des établissements de santé publics et privés, en étroite collaboration avec les praticiens de terrain.</p>
-        </div>
-      </div>
-
-      <div class="services-axis reveal">
-        <span class="axis-tag">Recherche &amp; DeepTech</span>
-      </div>
-      <div class="services-grid services-grid--centered">
-        <div class="service-card reveal">
-          <div class="service-icon">
-            <svg width="48" height="48" fill="none" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z" stroke="currentColor" stroke-width="2"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
-          </div>
-          <h3>Diagnostic assisté par IA — Deep Learning</h3>
-          <p>Développement de logiciels exploitant le deep learning pour des tâches de diagnostic assisté par IA, en partenariat avec des institutions médicales de référence.</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ====== ÉQUIPE ====== -->
-  <section class="equipe" id="equipe">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Qui sommes-nous</span>
-        <h2>Notre équipe</h2>
-      </div>
-      <div class="team-grid team-grid--duo">
-        <div class="team-card reveal">
-          <div class="team-photo">
-            <img src="images/portrait_isen.jpg" alt="Portrait Isen Naiken" />
-          </div>
-          <div class="team-info">
-            <h3>Isen Naiken</h3>
-            <p>Docteur en pharmacie hospitalière</p>
-            <p>Master Informatique et intelligence artificielle</p>
+        <div class="axis">
+          <h3 class="axis-name">Prestation</h3>
+          <div class="axis-items">
+            <article class="item">
+              <h4>Activité de conseil en IA et cybersécurité</h4>
+            </article>
           </div>
         </div>
-        <div class="team-card reveal reveal--delay-1">
-          <div class="team-photo">
-            <img src="images/romain.png" alt="Portrait Romain Coussement" />
+
+        <div class="axis">
+          <h3 class="axis-name">Édition logicielle</h3>
+          <div class="axis-items">
+            <article class="item">
+              <h4>Optimisation des processus organisationnels et logistiques</h4>
+              <p>Logiciels augmentés par IA pour optimiser les processus organisationnels et logistiques des établissements de santé publics et privés, conçus au plus près des réalités du terrain et des besoins des praticiens.</p>
+            </article>
           </div>
-          <div class="team-info">
-            <h3>Romain Coussement</h3>
-            <p>Master en cybersécurité</p>
+        </div>
+
+        <div class="axis">
+          <h3 class="axis-name">Recherche et deeptech</h3>
+          <div class="axis-items">
+            <article class="item">
+              <h4>Diagnostic assisté par IA en deep learning</h4>
+              <p>Développement de logiciels exploitant le deep learning pour des tâches de diagnostic assisté par IA, en partenariat avec des institutions médicales de référence.</p>
+              <p class="item-link"><a href="https://doi.org/10.1111/bjh.70927" target="_blank" rel="noopener">Lire notre publication sur les sidéroblastes en couronne</a></p>
+            </article>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ====== ACTUALITÉS ====== -->
-  <section class="actualites" id="actualites">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Nos dernières nouvelles</span>
-        <h2>Actualités</h2>
+    <!-- ====== ÉQUIPE ====== -->
+    <section class="band" id="equipe">
+      <div class="wrap split">
+        <h2>Co-fondateurs</h2>
+        <div class="split-body">
+          <ul class="people">
+            <li class="person">
+              <img src="images/portrait_isen.jpg" alt="Portrait d'Isen Naiken" width="160" height="160" loading="lazy" />
+              <div>
+                <h3>Isen Naiken</h3>
+                <a class="person-link" href="https://fr.linkedin.com/in/isen-naiken-8774b3145" target="_blank" rel="noopener" aria-label="Profil LinkedIn d’Isen Naiken">LinkedIn</a>
+                <p>Docteur en pharmacie hospitalière</p>
+                <p>Master Informatique et intelligence artificielle</p>
+              </div>
+            </li>
+            <li class="person">
+              <img src="images/romain.png" alt="Portrait de Romain Coussement" width="160" height="160" loading="lazy" />
+              <div>
+                <h3>Romain Coussement</h3>
+                <a class="person-link" href="https://fr.linkedin.com/in/romain-coussement-a669a057" target="_blank" rel="noopener" aria-label="Profil LinkedIn de Romain Coussement">LinkedIn</a>
+                <p>Master en cybersécurité</p>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
-      <div class="timeline">
+    </section>
 
-        <div class="timeline-item reveal">
-          <div class="timeline-date">
-            <span class="date-month">Nov</span>
-            <span class="date-year">2026</span>
-          </div>
-          <div class="timeline-content">
-            <div class="timeline-card">
-              <h3>Publication dans le British Journal of Haematology</h3>
+    <!-- ====== ACTUALITÉS ====== -->
+    <section class="band" id="actualites">
+      <div class="wrap">
+        <h2 class="band-title">Actualités</h2>
+        <ol class="news">
+
+          <li class="news-item">
+            <time class="news-date" datetime="2026-11">Novembre 2026</time>
+            <div class="news-body">
+              <h3>Publication dans le <em>British Journal of Haematology</em></h3>
               <p>Nos travaux sur la quantification automatisée des sidéroblastes en couronne sur frottis médullaire par deep learning sont publiés dans le <em>British Journal of Haematology</em>.</p>
               <p>Cette étude a été menée en collaboration avec le Service d'Hématologie Biologique du CHU Dijon Bourgogne.</p>
-              <a href="https://doi.org/10.1111/bjh.70927" class="timeline-link" target="_blank" rel="noopener">Lire l'article — <em>Automated ring sideroblast quantification in bone marrow film using deep learning</em> →</a>
-              <div class="timeline-badge">
-                <span>Publication scientifique</span>
-                <span>CHU Dijon Bourgogne</span>
-              </div>
+              <p class="item-link"><a href="https://doi.org/10.1111/bjh.70927" target="_blank" rel="noopener">Lire l'article <em>Automated ring sideroblast quantification in bone marrow film using deep learning</em></a></p>
             </div>
-          </div>
-        </div>
+          </li>
 
-        <div class="timeline-item reveal reveal--delay-1">
-          <div class="timeline-date">
-            <span class="date-month">Nov</span>
-            <span class="date-year">2025</span>
-          </div>
-          <div class="timeline-content">
-            <div class="timeline-card">
+          <li class="news-item">
+            <time class="news-date" datetime="2025-11">Novembre 2025</time>
+            <div class="news-body">
               <h3>Incubation au sein de DECA-BFC</h3>
               <p>Nexomedis débute son incubation au sein de DECA-BFC, l'incubateur régional des startups, à la suite du comité de sélection qui s'est tenu le 6 novembre 2025.</p>
               <p>Cette étape marque une avancée structurante pour notre développement : affiner nos objectifs commerciaux, bénéficier d'un accompagnement financier, disposer de locaux dédiés et suivre une formation en entrepreneuriat.</p>
-              <div class="timeline-badge">
-                <span>DeepTech</span>
-                <span>DECA-BFC</span>
-              </div>
             </div>
-          </div>
-        </div>
+          </li>
 
-        <div class="timeline-item reveal reveal--delay-2">
-          <div class="timeline-date">
-            <span class="date-month">Avr</span>
-            <span class="date-year">2025</span>
-          </div>
-          <div class="timeline-content">
-            <div class="timeline-card">
-              <div class="timeline-card-img">
-                <img src="images/illustration_datathon1.jpeg" alt="Datathon 2025" />
-              </div>
+          <li class="news-item news-item--photo">
+            <time class="news-date" datetime="2025-04">Avril 2025</time>
+            <div class="news-body">
               <h3>Prix de l'ESEO au Datathon 2025</h3>
               <p>Nexomedis a remporté le prix de l'ESEO lors du Datathon 2025 grâce à notre projet ADLIS, une solution innovante pour améliorer le suivi et la prise en charge des patients atteints de certains types de cancers du sang.</p>
-              <div class="timeline-badge">
-                <span>Prix ESEO</span>
-                <span>Projet ADLIS</span>
-              </div>
             </div>
-          </div>
-        </div>
+            <img class="news-photo" src="images/illustration_datathon1.jpeg" alt="L'équipe du projet ADLIS sur scène avec le chèque du prix ESEO, Datathon 2025" loading="lazy" />
+          </li>
 
-        <div class="timeline-item reveal reveal--delay-3">
-          <div class="timeline-date">
-            <span class="date-month">Fév</span>
-            <span class="date-year">2025</span>
-          </div>
-          <div class="timeline-content">
-            <div class="timeline-card">
-              <div class="timeline-card-img">
-                <img src="images/illustration_lesentrep.jpg" alt="Les Entrep' 2025" />
-              </div>
-              <h3>Prix Innovation — Les Entrep' 2025</h3>
+          <li class="news-item news-item--photo">
+            <time class="news-date" datetime="2025-02">Février 2025</time>
+            <div class="news-body">
+              <h3>Prix Innovation aux Entrep' 2025</h3>
               <p>Nexomedis a remporté le prix innovation aux Entrep' 2025, grâce au projet Cytoclassify porté par des étudiants de l'ESEO, Polytech Dijon et l'ESTP.</p>
               <p>Le jury a salué leur capacité à combiner des compétences techniques pointues avec une vision entrepreneuriale.</p>
-              <div class="timeline-badge">
-                <span>Prix Innovation</span>
-                <span>Cytoclassify</span>
-              </div>
             </div>
-          </div>
-        </div>
+            <img class="news-photo" src="images/illustration_lesentrep.jpg" alt="Les lauréats du prix Innovation réunis lors des Entrep' 2025" loading="lazy" />
+          </li>
 
+        </ol>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ====== PARTENAIRES ====== -->
-  <section class="partenaires" id="partenaires">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Ils nous font confiance</span>
-        <h2>Nos partenaires</h2>
+    <!-- ====== PARTENAIRES ====== -->
+    <section class="band band--paper" id="partenaires">
+      <div class="wrap">
+        <h2 class="band-title">Ils nous accompagnent</h2>
+        <ul class="partners">
+          <li><img src="images/1.webp" alt="La French Tech" loading="lazy" /></li>
+          <li><img src="images/2.png" alt="DECA-BFC, incubateur de talents" loading="lazy" /></li>
+          <li><img src="images/3.jpg" alt="Région Bourgogne-Franche-Comté" loading="lazy" /></li>
+          <li><img src="images/4.jpg" alt="Dijon Métropole" loading="lazy" /></li>
+          <li><img src="images/5.png" alt="hfe" loading="lazy" /></li>
+          <li><img src="images/6.jpg" alt="Ministère de l'Enseignement supérieur et de la Recherche" loading="lazy" /></li>
+        </ul>
       </div>
-      <div class="partners-marquee reveal">
-        <div class="marquee-track">
-          <img src="images/1.webp" alt="Partenaire 1" />
-          <img src="images/2.png" alt="Partenaire 2" />
-          <img src="images/3.jpg" alt="Partenaire 3" />
-          <img src="images/4.jpg" alt="Partenaire 4" />
-          <img src="images/5.png" alt="Partenaire 5" />
-          <img src="images/6.jpg" alt="Partenaire 6" />
-          <!-- Duplicate for seamless loop -->
-          <img src="images/1.webp" alt="Partenaire 1" />
-          <img src="images/2.png" alt="Partenaire 2" />
-          <img src="images/3.jpg" alt="Partenaire 3" />
-          <img src="images/4.jpg" alt="Partenaire 4" />
-          <img src="images/5.png" alt="Partenaire 5" />
-          <img src="images/6.jpg" alt="Partenaire 6" />
+    </section>
+
+    <!-- ====== CONTACT ====== -->
+    <section class="band band--ink" id="contact">
+      <div class="wrap split">
+        <h2>Parlons de votre établissement</h2>
+        <div class="split-body">
+          <p>Vous représentez un établissement de santé, un partenaire institutionnel ou êtes praticien de terrain ? Écrivez-nous pour découvrir comment Nexomedis, à partir de vos besoins métiers, peut transformer les processus de votre structure grâce à l'intelligence artificielle.</p>
+          <p class="contact-mail"><a href="mailto:isennaiken3@gmail.com">isennaiken3@gmail.com</a></p>
+          <p class="contact-place">Dijon, Bourgogne-Franche-Comté, France</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- ====== CONTACT ====== -->
-  <section class="contact" id="contact">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Échangeons</span>
-        <h2>Nous contacter</h2>
-      </div>
-      <div class="contact-card reveal">
-        <div class="contact-info">
-          <h3>Discutons de votre projet</h3>
-          <p>Vous représentez un établissement de santé, un partenaire institutionnel ou êtes praticien de terrain ? Contactez-nous pour découvrir comment Nexomedis, à partir de vos besoins métiers, peut transformer les processus de votre structure grâce à l'intelligence artificielle.</p>
-          <div class="contact-details">
-            <div class="contact-item">
-              <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/><path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <a href="mailto:isennaiken3@gmail.com">isennaiken3@gmail.com</a>
-            </div>
-            <div class="contact-item">
-              <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/></svg>
-              <span>Dijon, Bourgogne-Franche-Comté, France</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====== FOOTER ====== -->
+  <!-- ====== PIED DE PAGE ====== -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-brand">
-          <img src="images/le_logo_nexomedis.jpeg" alt="Logo Nexomedis" class="footer-logo" />
-          <p>Intelligence artificielle appliquée à la santé. Exploitons et structurons les données médicales au service des établissements de santé.</p>
-        </div>
-        <div class="footer-links">
-          <h4>Navigation</h4>
-          <ul>
-            <li><a href="#mission">Notre mission</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#equipe">Équipe</a></li>
-            <li><a href="#actualites">Actualités</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer-links">
-          <h4>Contact</h4>
-          <ul>
-            <li><a href="mailto:isennaiken3@gmail.com">Email</a></li>
-            <li><span>Dijon, France</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2025 Nexomedis. Tous droits réservés.</p>
-      </div>
+    <div class="wrap footer-row">
+      <p class="footer-brand">Nexomedis</p>
+      <ul class="footer-nav">
+        <li><a href="#services">Solutions</a></li>
+        <li><a href="#equipe">Équipe</a></li>
+        <li><a href="#actualites">Actualités</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <p class="footer-legal">&copy; 2025 Nexomedis. Tous droits réservés.</p>
     </div>
   </footer>
 

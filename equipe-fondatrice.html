@@ -8,22 +8,22 @@
   <link rel="icon" href="images/le_logo_nexomedis.jpeg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
 
-  <!-- ====== NAVBAR ====== -->
-  <nav class="navbar" id="navbar">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- ====== NAVIGATION ====== -->
+  <nav class="navbar" id="navbar" aria-label="Navigation principale">
     <div class="nav-container">
       <a href="index.html" class="nav-logo">
-        <img src="images/le_logo_nexomedis.jpeg" alt="Logo Nexomedis" />
+        <img src="images/le_logo_nexomedis.jpeg" alt="" width="36" height="34" />
         <span>Nexomedis</span>
       </a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="index.html#mission" class="nav-link">Notre mission</a></li>
-        <li><a href="index.html#services" class="nav-link">Services</a></li>
+        <li><a href="index.html#services" class="nav-link">Solutions</a></li>
         <li class="nav-dropdown">
           <a href="index.html#equipe" class="nav-link nav-link--parent nav-link--current" aria-haspopup="true">Équipe</a>
           <ul class="nav-submenu">
@@ -33,81 +33,59 @@
         </li>
         <li><a href="index.html#actualites" class="nav-link">Actualités</a></li>
         <li><a href="index.html#partenaires" class="nav-link">Partenaires</a></li>
-        <li><a href="index.html#contact" class="nav-link nav-link--cta">Contact</a></li>
+        <li><a href="index.html#contact" class="nav-link nav-link--cta">Nous écrire</a></li>
       </ul>
-      <button class="burger" id="burger" aria-label="Menu">
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 
-  <!-- ====== ÉQUIPE FONDATRICE ====== -->
-  <main>
-    <section class="equipe page-header" id="fondateurs">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">Aux origines de Nexomedis</span>
-          <h1 class="page-title">Équipe fondatrice</h1>
-          <p class="section-intro">Antoine Coussement et Julien Baumeyer font partie de l'équipe qui a fondé Nexomedis. Nous les remercions pour leur engagement.</p>
-        </div>
-        <div class="team-grid team-grid--duo">
-          <div class="team-card reveal">
-            <div class="team-photo">
-              <img src="images/portrait_antoine.jpeg" alt="Portrait Antoine Coussement" />
-            </div>
-            <div class="team-info">
-              <h3>Antoine Coussement</h3>
-              <p>Docteur en Médecine Interne et Immunologie Clinique</p>
-              <p>Master en Santé et Intelligence Artificielle</p>
-            </div>
-          </div>
-          <div class="team-card reveal reveal--delay-1">
-            <div class="team-photo">
-              <img src="images/portrait_julien.jpeg" alt="Portrait Julien Baumeyer" />
-            </div>
-            <div class="team-info">
-              <h3>Julien Baumeyer</h3>
-              <p>Ingénieur de recherche en Intelligence Artificielle</p>
-              <p>Docteur en Traitement d'Images</p>
-            </div>
-          </div>
-        </div>
-        <div class="page-back reveal">
-          <a href="index.html#equipe" class="btn btn--outline">← Découvrir l'équipe actuelle</a>
+  <main id="contenu">
+    <header class="wrap page-intro">
+      <h1>Équipe fondatrice</h1>
+      <p class="lead">Antoine Coussement et Julien Baumeyer font partie de l'équipe qui a fondé Nexomedis. Nous les remercions pour leur engagement.</p>
+    </header>
+
+    <section class="band" aria-label="Membres fondateurs">
+      <div class="wrap split">
+        <h2>Aux origines de Nexomedis</h2>
+        <div class="split-body">
+          <ul class="people">
+            <li class="person">
+              <img src="images/portrait_antoine.jpeg" alt="Portrait d'Antoine Coussement" width="160" height="160" />
+              <div>
+                <h3>Antoine Coussement</h3>
+                <p>Docteur en Médecine Interne et Immunologie Clinique</p>
+                <p>Master en Santé et Intelligence Artificielle</p>
+              </div>
+            </li>
+            <li class="person">
+              <img src="images/portrait_julien.jpeg" alt="Portrait de Julien Baumeyer" width="160" height="160" />
+              <div>
+                <h3>Julien Baumeyer</h3>
+                <p>Ingénieur de recherche en Intelligence Artificielle</p>
+                <p>Docteur en Traitement d'Images</p>
+              </div>
+            </li>
+          </ul>
+          <p class="aside-link"><a href="index.html#equipe">Découvrir l'équipe actuelle</a></p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ====== FOOTER ====== -->
+  <!-- ====== PIED DE PAGE ====== -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-brand">
-          <img src="images/le_logo_nexomedis.jpeg" alt="Logo Nexomedis" class="footer-logo" />
-          <p>Intelligence artificielle appliquée à la santé. Exploitons et structurons les données médicales au service des établissements de santé.</p>
-        </div>
-        <div class="footer-links">
-          <h4>Navigation</h4>
-          <ul>
-            <li><a href="index.html#mission">Notre mission</a></li>
-            <li><a href="index.html#services">Services</a></li>
-            <li><a href="index.html#equipe">Équipe</a></li>
-            <li><a href="index.html#actualites">Actualités</a></li>
-            <li><a href="index.html#contact">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer-links">
-          <h4>Contact</h4>
-          <ul>
-            <li><a href="mailto:isennaiken3@gmail.com">Email</a></li>
-            <li><span>Dijon, France</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2025 Nexomedis. Tous droits réservés.</p>
-      </div>
+    <div class="wrap footer-row">
+      <p class="footer-brand">Nexomedis</p>
+      <ul class="footer-nav">
+        <li><a href="index.html#services">Solutions</a></li>
+        <li><a href="index.html#equipe">Équipe</a></li>
+        <li><a href="index.html#actualites">Actualités</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <p class="footer-legal">&copy; 2025 Nexomedis. Tous droits réservés.</p>
     </div>
   </footer>
 
