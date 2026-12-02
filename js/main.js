@@ -64,13 +64,23 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // ---------- Galaxie des activités ----------
-  const galaxy = document.getElementById('galaxy');
-  if (galaxy) initGalaxy(galaxy);
-
-  // ---------- Champ de microscope (planète R&D) ----------
+  // ---------- Champ de microscope (bande R&D) ----------
+  // La détection démarre quand l'oculaire entre dans l'écran.
   const svg = document.getElementById('fieldSvg');
-  if (svg) initField(svg, reduceMotion);
+  if (svg) {
+    const visible = svg.getBoundingClientRect().top < window.innerHeight;
+    if (visible || !('IntersectionObserver' in window) || reduceMotion.matches) {
+      initField(svg, reduceMotion);
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some(e => e.isIntersecting)) {
+          io.disconnect();
+          initField(svg, reduceMotion);
+        }
+      }, { rootMargin: '0px 0px -25% 0px' });
+      io.observe(svg.parentElement);
+    }
+  }
 });
 
 /* ==========================================================
@@ -229,33 +239,10 @@ function initField(svg, reduceMotion) {
         total++;
       };
       if (instant) run();
-      else timers.push(setTimeout(run, 900 + i * 320));
+      else timers.push(setTimeout(run, 1100 + i * 260));
     });
   }
 
   build();
 
-}
-
-/* ==========================================================
-   Schéma des activités : survol lié entre la liste et le schéma
-   ========================================================== */
-function initGalaxy(galaxy) {
-
-  // Survol : liste <-> planètes
-  const items = document.querySelectorAll('.act');
-  function activate(key) {
-    galaxy.dataset.active = key || '';
-    items.forEach(it => it.classList.toggle('is-active', it.dataset.act === key));
-  }
-  items.forEach(it => {
-    it.addEventListener('mouseenter', () => activate(it.dataset.act));
-    it.addEventListener('mouseleave', () => activate(''));
-    it.addEventListener('focusin', () => activate(it.dataset.act));
-    it.addEventListener('focusout', () => activate(''));
-  });
-  galaxy.querySelectorAll('.planet').forEach(p => {
-    p.addEventListener('mouseenter', () => activate(p.dataset.act));
-    p.addEventListener('mouseleave', () => activate(''));
-  });
 }

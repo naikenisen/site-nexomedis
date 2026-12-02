@@ -43,112 +43,120 @@
 
   <!-- ====== ACTIVITÉS ====== -->
   <header class="hero" id="activites">
-    <div class="wrap hero-grid">
-      <div class="hero-intro">
-        <h1>Nos activités</h1>
-      </div>
+    <div class="wrap hero-head">
+      <h1>Nos activités</h1>
+    </div>
 
-      <div class="galaxy" id="galaxy" data-active="">
-        <svg class="galaxy-svg" viewBox="0 0 600 560" role="img" aria-label="Les trois activités de Nexomedis reliées entre elles : Prestation (conseil en IA, data, cybersécurité), Édition logicielle et R&amp;D.">
-          <defs>
-            <clipPath id="clipEdition"><circle cx="450" cy="175" r="95" /></clipPath>
-            <clipPath id="clipRd"><circle cx="305" cy="410" r="108" /></clipPath>
-          </defs>
-
-          <!-- liens -->
-          <g class="links" aria-hidden="true">
-            <line class="link" data-act="prestation" x1="165" y1="185" x2="450" y2="175" />
-            <line class="link" data-act="edition" x1="450" y1="175" x2="305" y2="410" />
-            <line class="link" data-act="rd" x1="165" y1="185" x2="305" y2="410" />
-          </g>
-
-          <!-- Prestation : l'anneau du logo -->
-          <g class="planet" data-act="prestation">
-            <circle class="hole" cx="165" cy="185" r="92" />
-            <circle cx="165" cy="185" r="104" fill="none" stroke="#2E31A0" stroke-width="26" />
-            <path id="arcConseil" d="M 61 185 A 104 104 0 0 1 269 185" fill="none" />
-            <text class="ring-label"><textPath href="#arcConseil" startOffset="50%">Conseil</textPath></text>
-            <text class="inner" x="165" y="155">IA</text>
-            <text class="inner" x="165" y="185">Data</text>
-            <text class="inner" x="165" y="215">Cybersécurité</text>
-            <text class="label" x="165" y="46">Prestation</text>
-          </g>
-
-          <!-- Édition logicielle : la pastille verte du logo -->
-          <g class="planet" data-act="edition">
-            <circle cx="450" cy="175" r="95" fill="#0E8F68" />
-            <g clip-path="url(#clipEdition)" fill="#FFFFFF">
-              <rect x="368" y="117" width="72" height="12" rx="6" />
-              <rect x="408" y="139" width="100" height="12" rx="6" opacity=".75" />
-              <rect x="384" y="161" width="54" height="12" rx="6" opacity=".9" />
-              <rect x="446" y="161" width="66" height="12" rx="6" opacity=".55" />
-              <rect x="372" y="183" width="94" height="12" rx="6" opacity=".65" />
-              <rect x="428" y="205" width="90" height="12" rx="6" />
-              <rect x="392" y="227" width="46" height="12" rx="6" opacity=".55" />
+    <ul class="acts">
+      <!-- Prestation : l'anneau du logo -->
+      <li class="act act--prestation" style="--d: 0s">
+        <div class="orb" aria-hidden="true">
+          <svg viewBox="0 0 240 240">
+            <defs>
+              <path id="arcConseil" d="M 16 120 a 104 104 0 1 1 208 0 a 104 104 0 1 1 -208 0" />
+            </defs>
+            <circle class="ring-track" cx="120" cy="120" r="104" pathLength="100" transform="rotate(180 120 120)" />
+            <g class="ring-spin">
+              <text class="ring-label"><textPath href="#arcConseil" startOffset="25%">Conseil</textPath></text>
+              <text class="ring-label"><textPath href="#arcConseil" startOffset="75%">Conseil</textPath></text>
             </g>
-            <text class="label" x="450" y="46">Édition logicielle</text>
-          </g>
-
-          <!-- R&D : la lame de microscope -->
-          <g class="planet" data-act="rd">
-            <circle cx="305" cy="410" r="112" fill="#13213E" />
-            <g clip-path="url(#clipRd)">
-              <svg id="fieldSvg" x="197" y="302" width="216" height="216" viewBox="0 0 440 440"></svg>
-            </g>
-            <text class="label label--side" x="432" y="418">R&amp;D</text>
-          </g>
-        </svg>
-      </div>
-
-      <ul class="acts" id="acts">
-        <li class="act" data-act="prestation">
-          <h2><span class="act-dot" aria-hidden="true"></span>Prestation</h2>
+            <text class="ring-inner" x="120" y="88" style="--i: 0">IA</text>
+            <text class="ring-inner" x="120" y="120" style="--i: 1">Data</text>
+            <text class="ring-inner" x="120" y="152" style="--i: 2">Cybersécurité</text>
+          </svg>
+        </div>
+        <div class="act-text">
+          <h2>Prestation</h2>
           <p>Activité de conseil en IA, data et cybersécurité.</p>
-        </li>
-        <li class="act" data-act="edition">
-          <h2><span class="act-dot" aria-hidden="true"></span>Édition logicielle</h2>
+        </div>
+      </li>
+
+      <!-- Édition logicielle : la pastille verte du logo -->
+      <li class="act act--edition" style="--d: .12s">
+        <div class="orb" aria-hidden="true">
+          <svg viewBox="0 0 240 240">
+            <defs>
+              <linearGradient id="discGreen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1BBE80" />
+                <stop offset="1" stop-color="#0E8F68" />
+              </linearGradient>
+              <clipPath id="clipDisc"><circle cx="120" cy="120" r="116" /></clipPath>
+            </defs>
+            <circle cx="120" cy="120" r="116" fill="url(#discGreen)" />
+            <g clip-path="url(#clipDisc)">
+              <g stroke="#FFFFFF" stroke-opacity=".18">
+                <line x1="60" y1="0" x2="60" y2="240" />
+                <line x1="100" y1="0" x2="100" y2="240" />
+                <line x1="140" y1="0" x2="140" y2="240" />
+                <line x1="180" y1="0" x2="180" y2="240" />
+              </g>
+              <g class="bars" fill="#FFFFFF">
+                <rect x="48"  y="52"  width="70"  height="14" rx="7" style="--i: 0" />
+                <rect x="128" y="52"  width="56"  height="14" rx="7" opacity=".55" style="--i: 1" />
+                <rect x="30"  y="76"  width="96"  height="14" rx="7" opacity=".8" style="--i: 2" />
+                <rect x="136" y="76"  width="74"  height="14" rx="7" opacity=".5" style="--i: 3" />
+                <rect x="20"  y="100" width="54"  height="14" rx="7" opacity=".6" style="--i: 4" />
+                <rect x="84"  y="100" width="122" height="14" rx="7" style="--i: 5" />
+                <rect x="58"  y="124" width="82"  height="14" rx="7" opacity=".7" style="--i: 6" />
+                <rect x="150" y="124" width="66"  height="14" rx="7" opacity=".5" style="--i: 7" />
+                <rect x="30"  y="148" width="104" height="14" rx="7" opacity=".9" style="--i: 8" />
+                <rect x="144" y="148" width="60"  height="14" rx="7" opacity=".55" style="--i: 9" />
+                <rect x="70"  y="172" width="64"  height="14" rx="7" opacity=".65" style="--i: 10" />
+                <rect x="144" y="172" width="40"  height="14" rx="7" style="--i: 11" />
+              </g>
+              <g class="now">
+                <line x1="150" y1="30" x2="150" y2="216" stroke="#FFFFFF" stroke-width="2" />
+                <circle cx="150" cy="34" r="4" fill="#FFFFFF" />
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="act-text">
+          <h2>Édition logicielle</h2>
           <p>Logiciels augmentés par IA pour optimiser les processus organisationnels et logistiques des établissements de santé publics et privés, conçus au plus près des réalités du terrain et des besoins des praticiens.</p>
-        </li>
-        <li class="act" data-act="rd">
-          <h2><span class="act-dot" aria-hidden="true"></span>R&amp;D</h2>
+        </div>
+      </li>
+
+      <!-- R&D : l'oculaire du microscope -->
+      <li class="act act--rd" style="--d: .24s">
+        <div class="orb orb--field">
+          <svg id="fieldSvg" viewBox="0 0 440 440" role="img" aria-label="Champ de microscope simulé, coloration de Perls : les sidéroblastes en couronne sont entourés en vert par la détection automatique."></svg>
+        </div>
+        <div class="act-text">
+          <h2>R&amp;D</h2>
           <p>Logiciels de diagnostic assisté par IA en deep learning, développés en partenariat avec des institutions médicales de référence.</p>
           <p class="act-cite"><a href="https://doi.org/10.1111/bjh.70927" target="_blank" rel="noopener"><cite>Automated ring sideroblast quantification in bone marrow film using deep learning</cite></a>, <em>British Journal of Haematology</em>, 2026.</p>
-        </li>
-      </ul>
-
-      <p class="hero-actions"><a href="#contact" class="btn btn--ink">Nous écrire</a></p>
-    </div>
+        </div>
+      </li>
+    </ul>
   </header>
 
   <main>
-    <!-- ====== ÉQUIPE ====== -->
-    <section class="band" id="equipe">
-      <div class="wrap split">
-        <h2>Co-fondateurs</h2>
-        <div class="split-body">
-          <ul class="people">
-            <li class="person">
-              <img src="images/portrait_isen.jpg" alt="Portrait d'Isen Naiken" width="160" height="160" loading="lazy" />
-              <div>
-                <h3>Isen Naiken</h3>
-                <a class="person-link" href="https://fr.linkedin.com/in/isen-naiken-8774b3145" target="_blank" rel="noopener" aria-label="Profil LinkedIn d’Isen Naiken">LinkedIn</a>
-                <p>Docteur en pharmacie hospitalière</p>
-                <p>Master Informatique et intelligence artificielle</p>
-              </div>
-            </li>
-            <li class="person">
-              <img src="images/romain.png" alt="Portrait de Romain Coussement" width="160" height="160" loading="lazy" />
-              <div>
-                <h3>Romain Coussement</h3>
-                <a class="person-link" href="https://fr.linkedin.com/in/romain-coussement-a669a057" target="_blank" rel="noopener" aria-label="Profil LinkedIn de Romain Coussement">LinkedIn</a>
-                <p>Master en cybersécurité</p>
-              </div>
-            </li>
-          </ul>
-        </div>
+    <!-- ====== CO-FONDATEURS ====== -->
+    <section class="team" id="equipe" aria-labelledby="teamTitle">
+      <div class="wrap team-row">
+        <h2 id="teamTitle">Co-fondateurs</h2>
+        <ul class="members">
+          <li class="member" style="--i: 0">
+            <img src="images/portrait_isen.jpg" alt="Portrait d'Isen Naiken" width="160" height="160" />
+            <div class="member-text">
+              <h3>Isen Naiken</h3>
+              <p>Docteur en pharmacie hospitalière</p>
+              <p>Master Informatique et intelligence artificielle</p>
+              <a class="member-link" href="https://fr.linkedin.com/in/isen-naiken-8774b3145" target="_blank" rel="noopener" aria-label="Profil LinkedIn d’Isen Naiken">LinkedIn</a>
+            </div>
+          </li>
+          <li class="member" style="--i: 1">
+            <img src="images/romain.png" alt="Portrait de Romain Coussement" width="160" height="160" />
+            <div class="member-text">
+              <h3>Romain Coussement</h3>
+              <p>Master en cybersécurité</p>
+              <a class="member-link" href="https://fr.linkedin.com/in/romain-coussement-a669a057" target="_blank" rel="noopener" aria-label="Profil LinkedIn de Romain Coussement">LinkedIn</a>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
-
     <!-- ====== ACTUALITÉS ====== -->
     <section class="band" id="actualites">
       <div class="wrap">
